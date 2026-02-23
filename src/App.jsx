@@ -1,5 +1,11 @@
+import Navbar from './sections/Navbar';
+
 const App = () => {
-  return <div className="text-red-500">App</div>;
+  return (
+    <div className="relative w-screen min-h-screen">
+      <Navbar />
+    </div>
+  );
 };
 
 export default App;
