@@ -1,6 +1,6 @@
 import { Link } from 'react-scroll';
 import { navLinks, socials } from '../constants';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 
@@ -17,6 +17,7 @@ const Navbar = () => {
   const contactRef = useRef(null);
 
   const [isOpen, setIsOpen] = useState(false);
+  const [showBurger, setShowBurger] = useState(true);
 
   // GSAP Animation
   useGSAP(() => {
@@ -64,6 +65,23 @@ const Navbar = () => {
         { rotate: -45, y: -3.3, duration: 0.3, ease: 'power2.inOut' },
         '<', // '<': 이전 애니메이션과 동시에 시작 // 시간차를 주고 싶다면 '<+0.1' 처럼 사용
       );
+  }, []);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    // console.log(lastScrollY);
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      // console.log(currentScrollY);
+
+      setShowBurger(currentScrollY <= lastScrollY || currentScrollY < 10);
+
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true }); // 스크롤 이벤트 부드럽게
+
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   //  1. 메뉴 닫힘 -> 열림
@@ -134,7 +152,11 @@ const Navbar = () => {
       </nav>
       <div
         className="fixed z-50 flex flex-col items-center justify-center gap-1 transition-all duration-300 bg-black rounded-full cursor-pointer w-14 h-14 md:w-20 md:h-20 top-4 right-10"
-        style={{ clipPath: 'circle(50% at 50% 50%)' }}
+        style={
+          showBurger
+            ? { clipPath: 'circle(50% at 50% 50%)' }
+            : { clipPath: 'circle(0% at 50% 50%)' }
+        }
         onClick={toggleMenu}
       >
         <span
