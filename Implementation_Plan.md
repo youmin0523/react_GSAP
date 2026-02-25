@@ -4,10 +4,14 @@
 
 - **Frontend App**: Vite + React 환경
 - **IDE 설정 (VS Code)**: `.jsx` 파일(또는 `.js` 파일)에서 React 문법 자동완성과 가져오기(Auto Import)가 원활하도록 프로젝트 루트에 `jsconfig.json`을 구성하고, Emmet 자동완성 사용을 위해 `.vscode/settings.json` 설정 적용.
+- **Component**: `Contact.jsx`의 내부 데이터 렌더링 오류. `socials` 배열 누락 및 경로 에러.
 
 ## 2. 데이터 흐름 구조 (Data Flow)
 
 - `Works.jsx (Component Layer) -> import { Icon } from '@iconify/react' -> Node_modules (라이브러리 로드) -> Vite Import Server -> 화면 랜더링`
+- **Component Data Flow (Contact)**
+  - `src/constants/index.js (Data)` -> export `socials` 배열 -> `Contact.jsx`에서 `socials.map()`으로 Social Media 링크 화면에 랜더링
+  - `src/components/Marquee.jsx (Component)` -> `Contact.jsx`에서 상대 경로(`../components/Marquee`)로 Import하여 표시
 - **IDE Intellisense**
   1. `VS Code Language Server`가 `jsconfig.json`을 탐색하여 `/src` 하위 파일의 의존성 구조를 캐싱함.
   2. `.vscode/settings.json`에 의해 사용자가 `.jsx` 내에서 `div` 입력 후 `Tab` 키를 누르면 Emmet 모듈이 가동되어 `<div></div>`로 변환시켜 자동완성을 수행함.
