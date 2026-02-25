@@ -156,6 +156,20 @@ const Works = () => {
                 </p>
               ))}
             </div>
+
+            {/* Mobile Preview Image */}
+            <div className="relative flex items-center justify-center px-10 md:hidden h-[400px]">
+              <img
+                src={project.bgImage}
+                alt={`${project.name}-bg-image`}
+                className="object-cover w-full h-full rounded-md brightness-50"
+              />
+              <img
+                src={project.image}
+                alt={`${project.name}-bg-image`}
+                className="absolute bg-center px-14 rounded-xl"
+              />
+            </div>
           </div>
         ))}
 
